@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #397648;
+    --color-primary-light: #4a8a58;
+    --color-primary-dark: #2d5e38;
+    --color-primary-bg: rgba(57, 118, 72, 0.1);
+    --color-primary-bg-light: rgba(57, 118, 72, 0.05);
+    --color-background: #ffffff;
+    --color-background-secondary: #F8FAF9;
+    --color-text-primary: #1A1A1A;
+    --color-text-secondary: #6B7280;
+    --color-text-placeholder: #9CA3AF;
+    --color-border: #E5E7EB;
+    --color-border-light: #F3F4F6;
+    --color-warning: #F59E0B;
+    --color-warning-bg: rgba(245, 158, 11, 0.1);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-bg);
+    color: var(--color-primary);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply w-full h-14 bg-[#397648] text-white rounded-xl font-semibold text-[17px];
+    @apply transition-all duration-150 ease-out;
+    @apply active:scale-[0.98];
+  }
+
+  .btn-primary:hover {
+    background-color: #4a8a58;
+  }
+
+  .btn-primary:active {
+    background-color: #2d5e38;
+    transform: scale(0.98);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background-color: var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: width 0.5s ease-out;
+  }
+
+  .option-btn {
+    @apply w-14 h-14 rounded-full border-2 border-[#E5E7EB] bg-white;
+    @apply flex items-center justify-center;
+    @apply font-semibold text-[15px] text-[#6B7280];
+    @apply transition-all duration-200 ease-out;
+    @apply cursor-pointer select-none;
+  }
+
+  .option-btn:hover {
+    border-color: #D1D5DB;
+    background-color: var(--color-background-secondary);
+  }
+
+  .option-btn:active {
+    transform: scale(0.95);
+  }
+
+  .option-btn.selected {
+    @apply bg-[#397648] border-[#397648] text-white;
+  }
+
+  .option-btn.selected:hover {
+    @apply bg-[#397648] border-[#397648];
+  }
+
+  .card {
+    @apply bg-white rounded-xl p-6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .page-container {
+    @apply min-h-screen min-h-[100dvh] flex flex-col;
+    @apply bg-white;
+  }
+
+  .safe-area-top {
+    height: env(safe-area-inset-top, 44px);
+    min-height: 44px;
+  }
+
+  .safe-area-bottom {
+    height: env(safe-area-inset-bottom, 34px);
+    min-height: 34px;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+/* 焦点样式 */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
